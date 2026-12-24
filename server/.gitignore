@@ -1,0 +1,9 @@
+.venv
+__pycache__/
+
+config/.env.prod
+config/.env.test
+config/.env.dev
+
+.vscode
+.pytest_cache
