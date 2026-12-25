@@ -1,0 +1,100 @@
+<div class="page">
+  <main class="auth-layout">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <h1 id="welcome-title">Make your next move <em>organized.</em></h1>
+      </div>
+
+      <div class="illustration" aria-hidden="true">
+        <div class="illustration-orbit orbit-one"></div>
+        <div class="illustration-orbit orbit-two"></div>
+        <div class="illustration-spark spark-one">✳</div>
+        <div class="illustration-spark spark-two">✦</div>
+        <div class="illustration-card card-back"></div>
+        <div class="illustration-card card-front">
+          <div class="card-top"><span></span><span></span><span></span></div>
+          <div class="card-line line-short"></div>
+          <div class="card-line line-long"></div>
+          <div class="card-line line-medium"></div>
+          <div class="card-check">✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-side" aria-labelledby="signup-title">
+      <div class="form-content">
+        <h2 id="signup-title">Create account<span class="heading-dot">.</span></h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" [attr.aria-busy]="isSubmitting()">
+          <div class="field">
+            <label for="pseudonym">Username</label>
+            <input
+              id="pseudonym"
+              name="pseudonym"
+              type="text"
+              autocomplete="username"
+              placeholder="Choose a username"
+              formControlName="pseudonym"
+              maxlength="50"
+              [attr.aria-invalid]="getFieldError('pseudonym') ? 'true' : null"
+              [attr.aria-describedby]="getFieldError('pseudonym') ? 'pseudonym-error' : null"
+              [class.input-invalid]="getFieldError('pseudonym')"
+              (input)="clearFieldError('pseudonym')"
+              required
+            >
+            @if (getFieldError('pseudonym'); as pseudonymError) {
+              <p id="pseudonym-error" class="field-error" role="alert">{{ pseudonymError }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              formControlName="email"
+              maxlength="512"
+              [attr.aria-invalid]="getFieldError('email') ? 'true' : null"
+              [attr.aria-describedby]="getFieldError('email') ? 'email-error' : null"
+              [class.input-invalid]="getFieldError('email')"
+              (input)="clearFieldError('email')"
+              required
+            >
+            @if (getFieldError('email'); as emailError) {
+              <p id="email-error" class="field-error" role="alert">{{ emailError }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Create a password"
+              formControlName="password"
+              minlength="8"
+              maxlength="100"
+              [attr.aria-invalid]="getFieldError('password') ? 'true' : null"
+              [attr.aria-describedby]="getFieldError('password') ? 'password-hint password-error' : 'password-hint'"
+              [class.input-invalid]="getFieldError('password')"
+              (input)="clearFieldError('password')"
+              required
+            >
+            <p id="password-hint" class="field-hint">At least 8 characters, with a letter, number, and symbol.</p>
+            @if (getFieldError('password'); as passwordError) {
+              <p id="password-error" class="field-error" role="alert">{{ passwordError }}</p>
+            }
+          </div>
+          <button type="submit" [disabled]="isSubmitting()" aria-describedby="error-message">
+            <span>{{ isSubmitting() ? 'Creating account…' : 'Create account' }}</span><span aria-hidden="true">→</span>
+          </button>
+          <p id="error-message" class="error-message" role="alert" aria-live="assertive">{{ errorMessage() }}</p>
+        </form>
+        <a class="auth-link" routerLink="/login">Already have an account? Sign in</a>
+      </div>
+    </section>
+  </main>
+</div>

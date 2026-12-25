@@ -3,7 +3,7 @@ import os
 from pytest import fixture
 
 from src.app import create_app
-from src.database import create_db_pool, close_db_pool, run_sql_file
+from src.database import create_db_pool, close_db_pool, run_sql_file, write_query
 
 dotenv.load_dotenv("config/.env.test")
 
@@ -20,5 +20,6 @@ def app():
 def database():
     create_db_pool(os.environ.get("DATABASE_URL"))
     run_sql_file("schema")
+    write_query("TRUNCATE TABLE users RESTART IDENTITY;")
     yield
     close_db_pool()

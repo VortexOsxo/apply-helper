@@ -1,8 +1,6 @@
 
-DROP TABLE IF EXISTS users;
-
 CREATE TABLE
-  users (
+  IF NOT EXISTS users (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     pseudonym TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,

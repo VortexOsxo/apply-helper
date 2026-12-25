@@ -9,10 +9,10 @@ from .blueprints import register_blueprints
 from .middlewares import JSONProvider
 
 
-def create_app(env="prod"):
+def create_app(env="dev"):
     app = Flask(__name__)
 
-    load_dotenv(dotenv_path=f".env.{env}")
+    load_dotenv(dotenv_path=f"config/.env.{env}")
 
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY"),

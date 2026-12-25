@@ -1,0 +1,46 @@
+<div class="page">
+  <main class="auth-layout">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <h1 id="welcome-title">Keep your job search <em>organized.</em></h1>
+      </div>
+
+      <div class="illustration" aria-hidden="true">
+        <div class="illustration-orbit orbit-one"></div>
+        <div class="illustration-orbit orbit-two"></div>
+        <div class="illustration-spark spark-one">✳</div>
+        <div class="illustration-spark spark-two">✦</div>
+        <div class="illustration-card card-back"></div>
+        <div class="illustration-card card-front">
+          <div class="card-top"><span></span><span></span><span></span></div>
+          <div class="card-line line-short"></div>
+          <div class="card-line line-long"></div>
+          <div class="card-line line-medium"></div>
+          <div class="card-check">✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-side" aria-labelledby="login-title">
+      <div class="form-content">
+        <h2 id="login-title">Sign in<span class="heading-dot">.</span></h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" [attr.aria-busy]="isSubmitting()">
+          <div class="field">
+            <label for="pseudonym">Pseudonym</label>
+            <input id="pseudonym" name="pseudonym" type="text" autocomplete="username" placeholder="Enter your pseudonym" formControlName="pseudonym" maxlength="50" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" formControlName="password" required>
+          </div>
+          <button type="submit" [disabled]="form.invalid || isSubmitting()" aria-describedby="error-message">
+            <span>{{ isSubmitting() ? 'Signing in…' : 'Sign in' }}</span><span aria-hidden="true">→</span>
+          </button>
+          <p id="error-message" class="error-message" role="alert" aria-live="assertive">{{ errorMessage() }}</p>
+        </form>
+        <a class="auth-link" routerLink="/signup">New to Apply Helper? Create an account</a>
+      </div>
+    </section>
+  </main>
+</div>

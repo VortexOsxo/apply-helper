@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 import os
+from pathlib import Path
 from psycopg import rows
 from psycopg_pool import ConnectionPool
 _pool: ConnectionPool | None = None
@@ -52,6 +53,6 @@ def run_sql_file(filename: str):
         run_sql_file_from_cursor(filename=filename, cursor=cursor)
 
 def run_sql_file_from_cursor(filename: str, cursor):
-    path = os.path.join("src", "database", "sql", f"{filename}.sql")
+    path = Path(__file__).resolve().parent / "sql" / f"{filename}.sql"
     with open(path, "r", encoding="utf-8") as f:
         cursor.execute(f.read())
