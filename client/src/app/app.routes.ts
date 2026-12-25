@@ -2,13 +2,30 @@ import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'home' },
+  { path: '', pathMatch: 'full', redirectTo: 'job-postings' },
   {
-    path: 'home',
+    path: 'job-postings/new',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/job-posting/job-posting').then((module) => module.JobPosting),
+    title: 'Create job posting | Apply Helper',
+  },
+  {
+    path: 'job-postings/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/job-posting-detail/job-posting-detail').then(
+        (module) => module.JobPostingDetail,
+      ),
+    title: 'Job posting | Apply Helper',
+  },
+  {
+    path: 'job-postings',
     canActivate: [authGuard],
     loadComponent: () => import('./components/home/home').then((module) => module.Home),
-    title: 'Home | Apply Helper',
+    title: 'Job postings | Apply Helper',
   },
+  { path: 'home', pathMatch: 'full', redirectTo: 'job-postings' },
   {
     path: 'login',
     loadComponent: () => import('./components/login/login').then((module) => module.Login),

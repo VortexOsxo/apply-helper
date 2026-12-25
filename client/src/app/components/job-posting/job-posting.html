@@ -1,0 +1,125 @@
+<main class="posting-page">
+  <section class="posting-shell" aria-labelledby="posting-title">
+    <header class="page-header">
+      <a class="back-link" routerLink="/home" aria-label="Back to home">← Home</a>
+      <p class="eyebrow">New opportunity</p>
+      <h1 id="posting-title">Create job posting<span class="heading-dot">.</span></h1>
+      <p class="intro">Add the company and the details you want to keep track of.</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" [attr.aria-busy]="isSubmitting()">
+      <div class="field">
+        <label for="company-name">Company name</label>
+        <input
+          id="company-name"
+          name="companyName"
+          type="text"
+          list="company-options"
+          autocomplete="organization"
+          placeholder="Acme Studio"
+          formControlName="companyName"
+          maxlength="255"
+          [attr.aria-invalid]="getFieldError('companyName') ? 'true' : null"
+          [attr.aria-describedby]="getFieldError('companyName') ? 'company-name-error' : null"
+          [class.input-invalid]="getFieldError('companyName')"
+          required
+        >
+        <datalist id="company-options">
+          @for (company of companies(); track company) {
+            <option [value]="company"></option>
+          }
+        </datalist>
+        @if (getFieldError('companyName'); as companyError) {
+          <p id="company-name-error" class="field-error" role="alert">{{ companyError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="job-role">Role</label>
+        <input
+          id="job-role"
+          name="role"
+          type="text"
+          placeholder="Software Engineer"
+          formControlName="role"
+          maxlength="255"
+          [attr.aria-invalid]="getFieldError('role') ? 'true' : null"
+          [attr.aria-describedby]="getFieldError('role') ? 'role-error' : null"
+          [class.input-invalid]="getFieldError('role')"
+          required
+        >
+        @if (getFieldError('role'); as roleError) {
+          <p id="role-error" class="field-error" role="alert">{{ roleError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="source-link">Source link</label>
+        <input
+          id="source-link"
+          name="sourceLink"
+          type="url"
+          placeholder="https://example.com/job"
+          formControlName="sourceLink"
+          [attr.aria-invalid]="getFieldError('sourceLink') ? 'true' : null"
+          [attr.aria-describedby]="getFieldError('sourceLink') ? 'source-link-error' : null"
+          [class.input-invalid]="getFieldError('sourceLink')"
+          required
+        >
+        @if (getFieldError('sourceLink'); as sourceLinkError) {
+          <p id="source-link-error" class="field-error" role="alert">{{ sourceLinkError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="salary-range">Salary range <span class="optional-label">(optional)</span></label>
+        <input
+          id="salary-range"
+          name="salaryRange"
+          type="text"
+          placeholder="$100k–$120k"
+          formControlName="salaryRange"
+          maxlength="255"
+          [attr.aria-invalid]="getFieldError('salaryRange') ? 'true' : null"
+          [attr.aria-describedby]="getFieldError('salaryRange') ? 'salary-range-error' : null"
+          [class.input-invalid]="getFieldError('salaryRange')"
+        >
+        @if (getFieldError('salaryRange'); as salaryError) {
+          <p id="salary-range-error" class="field-error" role="alert">{{ salaryError }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="job-description">Job description</label>
+        <textarea
+          id="job-description"
+          name="description"
+          rows="10"
+          placeholder="Paste or write the role description..."
+          formControlName="description"
+          maxlength="10000"
+          [attr.aria-invalid]="getFieldError('description') ? 'true' : null"
+          [attr.aria-describedby]="getFieldError('description') ? 'description-hint description-error' : 'description-hint'"
+          [class.input-invalid]="getFieldError('description')"
+          required
+        ></textarea>
+        <p id="description-hint" class="field-hint">Keep the full role, responsibilities, and requirements here.</p>
+        @if (getFieldError('description'); as descriptionError) {
+          <p id="description-error" class="field-error" role="alert">{{ descriptionError }}</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="isSubmitting()" aria-describedby="posting-status">
+        <span>{{ isSubmitting() ? 'Creating posting…' : 'Create job posting' }}</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <p id="posting-status" class="status-message" role="status" aria-live="polite">
+        @if (createdPosting(); as posting) {
+          <span class="success-message">Job posting #{{ posting.id }} was created successfully.</span>
+        } @else if (errorMessage()) {
+          {{ errorMessage() }}
+        }
+      </p>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,31 @@
+<main class="detail-page">
+  <section class="detail-shell" aria-label="Job posting details">
+    <a class="back-link" routerLink="/job-postings">← All job postings</a>
+
+    @if (isLoading()) {
+      <p class="status" role="status" aria-live="polite">Loading job posting…</p>
+    } @else if (errorMessage()) {
+      <div class="status error-status" role="alert">
+        <p>{{ errorMessage() }}</p>
+        <button type="button" (click)="loadPosting()">Try again</button>
+      </div>
+    } @else if (posting(); as posting) {
+      <article>
+        <p class="eyebrow">{{ posting.companyName }}</p>
+        <h1 id="posting-title">{{ posting.role }}</h1>
+
+        <div class="posting-meta">
+          <time [attr.datetime]="posting.dateLogged">{{ posting.dateLogged | date:'mediumDate' }}</time>
+          @if (posting.salaryRange) {
+            <p class="posting-salary">{{ posting.salaryRange }}</p>
+          }
+        </div>
+
+        <p><a class="source-link" [href]="posting.sourceLink" target="_blank" rel="noopener noreferrer">View original posting (opens in a new tab)</a></p>
+
+        <h2>Description</h2>
+        <p class="description">{{ posting.description }}</p>
+      </article>
+    }
+  </section>
+</main>

@@ -137,18 +137,6 @@ export class Signup {
       return 'Unable to reach the sign-up service. Please try again.';
     }
 
-    if (error.status === 400 && typeof error.error === 'object' && error.error !== null) {
-      if ('pseudonym' in error.error) {
-        return '';
-      }
-      if ('email' in error.error) {
-        return '';
-      }
-      if ('password' in error.error) {
-        return '';
-      }
-    }
-
     return 'Account creation failed. Please try again.';
   }
 }

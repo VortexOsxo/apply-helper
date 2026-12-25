@@ -3,5 +3,15 @@
     "target": "http://127.0.0.1:5000",
     "secure": false,
     "changeOrigin": true
+  },
+  "/companies": {
+    "target": "http://127.0.0.1:5000",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/job-postings": {
+    "target": "http://127.0.0.1:5000",
+    "secure": false,
+    "changeOrigin": true
   }
 }

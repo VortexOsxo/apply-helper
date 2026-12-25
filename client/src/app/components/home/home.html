@@ -1,7 +1,43 @@
 <main class="home-page">
-  <section class="home-card" aria-labelledby="home-title">
-    <p class="eyebrow">You're signed in</p>
-    <h1 id="home-title">Your job search, <em>organized.</em></h1>
-    <p class="intro">Your Apply Helper workspace is ready.</p>
+  <section class="home-content" aria-labelledby="home-title">
+    <header class="page-header">
+      <h1 id="home-title">Job postings</h1>
+      <a class="create-link" routerLink="/job-postings/new">
+        <span>Add posting</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    @if (isLoading()) {
+      <p class="status" role="status" aria-live="polite">Loading postings…</p>
+    } @else if (errorMessage()) {
+      <div class="status error-status" role="alert">
+        <p>{{ errorMessage() }}</p>
+        <button type="button" (click)="loadPostings()">Try again</button>
+      </div>
+    } @else if (postings().length === 0) {
+      <div class="empty-state">
+        <p>No postings yet.</p>
+      </div>
+    } @else {
+      <ul class="posting-list">
+        @for (posting of postings(); track posting.id) {
+          <li>
+            <a class="posting-card" [routerLink]="['/job-postings', posting.id]">
+              <article>
+                <div class="posting-meta">
+                  <h2>{{ posting.companyName }}</h2>
+                  <time [attr.datetime]="posting.dateLogged">{{ posting.dateLogged | date:'mediumDate' }}</time>
+                </div>
+                <p class="posting-role">{{ posting.role }}</p>
+                @if (posting.salaryRange) {
+                  <p class="posting-salary">{{ posting.salaryRange }}</p>
+                }
+              </article>
+            </a>
+          </li>
+        }
+      </ul>
+    }
   </section>
 </main>

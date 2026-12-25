@@ -1,1 +1,3 @@
+from .company_data_handler import CompanyDataHandler
+from .job_posting_data_handler import JobPostingDataHandler
 from .user_data_handler import UserDataHandler

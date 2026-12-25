@@ -1,3 +1,8 @@
+DROP TABLE IF EXISTS
+users,
+companies,
+job_postings
+CASCADE;
 
 CREATE TABLE
   IF NOT EXISTS users (
@@ -7,3 +12,20 @@ CREATE TABLE
     email TEXT UNIQUE NOT NULL,
     date_added TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
+
+CREATE TABLE
+  IF NOT EXISTS companies (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL
+  );
+
+CREATE TABLE
+  IF NOT EXISTS job_postings (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    company_id INTEGER REFERENCES companies(id) NOT NULL,
+    description TEXT NOT NULL,
+    role TEXT NOT NULL,
+    source_link TEXT NOT NULL,
+    salary_range TEXT,
+    date_logged TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
