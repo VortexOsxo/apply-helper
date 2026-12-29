@@ -6,7 +6,7 @@ from src.database import write_query
 
 @fixture
 def clear_user_table():
-    write_query("TRUNCATE TABLE users RESTART IDENTITY;")
+    write_query("TRUNCATE TABLE apply_questions, users RESTART IDENTITY CASCADE;")
     yield
 
 def test_user_creation_returns_an_id(clear_user_table):

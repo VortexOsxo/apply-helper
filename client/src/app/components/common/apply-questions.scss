@@ -1,0 +1,235 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.question-page {
+  min-height: 100vh;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at 12% 12%, rgb(234 217 185 / 50%), transparent 32rem), var(--color-background);
+}
+
+.page-shell {
+  width: min(100%, 56rem);
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-6);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-primary-deep);
+  font-size: 1.2rem;
+}
+
+.intro, .hint {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.intro {
+  margin: var(--space-3) 0 var(--space-6);
+}
+
+.panel {
+  margin-bottom: var(--space-8);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.question-title {
+  margin-bottom: var(--space-8);
+  white-space: pre-wrap;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+label {
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+textarea[aria-invalid='true'] {
+  border-color: #a12622;
+}
+
+.answer-input {
+  position: relative;
+}
+
+.answer-input textarea {
+  display: block;
+  padding-right: var(--space-12);
+}
+
+.copy-button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border-color: transparent;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.copy-button:hover:not(:disabled) {
+  border-color: var(--color-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.secondary, .danger {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.danger {
+  border-color: #8f1d1a;
+  color: #8f1d1a;
+}
+
+dialog {
+  width: min(100% - 2rem, 30rem);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+dialog::backdrop {
+  background: rgb(20 47 89 / 55%);
+}
+
+dialog p {
+  line-height: 1.5;
+}
+
+dialog .actions {
+  margin-top: var(--space-6);
+}
+
+.hint, .error, .success {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #8f1d1a;
+}
+
+.success {
+  color: #31583a;
+}
+
+form > .error, form > .success {
+  margin-top: var(--space-3);
+}
+
+.question-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question-card {
+  display: block;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-primary-deep);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  white-space: pre-wrap;
+}
+
+.question-card:hover {
+  border-color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.status {
+  padding: var(--space-6);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+}
+
+.status p {
+  margin: 0 0 var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .question-page {
+    padding: var(--space-2);
+  }
+}

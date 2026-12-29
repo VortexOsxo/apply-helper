@@ -1,0 +1,59 @@
+<main class="question-page">
+  <div class="page-shell">
+    <a class="back-link" routerLink="/job-postings">← Job postings</a>
+    <h1>Application questions</h1>
+    <p class="intro">Save answers to reuse in future applications.</p>
+
+    <section class="panel" aria-labelledby="create-title">
+      <h2 id="create-title">Add a question</h2>
+      <form (submit)="createQuestion($event)" novalidate [attr.aria-busy]="isSubmitting()">
+        <div class="field">
+          <label for="statement">Question (required)</label>
+          <textarea id="statement" rows="3" [formField]="questionForm.statement" [readOnly]="isSubmitting()"
+            [attr.aria-invalid]="questionForm.statement().touched() && questionForm.statement().invalid() ? 'true' : null"
+            [attr.aria-describedby]="questionForm.statement().touched() && questionForm.statement().invalid() ? 'statement-error' : null"></textarea>
+          @if (questionForm.statement().touched() && questionForm.statement().invalid()) {
+            <p class="error" id="statement-error">Enter a question.</p>
+          }
+        </div>
+        <div class="field">
+          <label for="answer">Answer (required)</label>
+          <textarea id="answer" rows="5" [formField]="questionForm.answer" [readOnly]="isSubmitting()"
+            [attr.aria-invalid]="questionForm.answer().touched() && questionForm.answer().invalid() ? 'true' : null"
+            [attr.aria-describedby]="questionForm.answer().touched() && questionForm.answer().invalid() ? 'answer-error' : null"></textarea>
+          @if (questionForm.answer().touched() && questionForm.answer().invalid()) {
+            <p class="error" id="answer-error">Enter an answer.</p>
+          }
+        </div>
+        <button type="submit" [disabled]="isSubmitting() || isLoading() || !!loadError()">{{ isSubmitting() ? 'Adding question…' : 'Add question' }}</button>
+        @if (loadError()) {
+          <p class="hint">Retry loading saved questions before adding a question.</p>
+        }
+        @if (submitError()) {
+          <p class="error" role="alert">{{ submitError() }}</p>
+        }
+        <p class="success" role="status">{{ successMessage() }}</p>
+      </form>
+    </section>
+
+    <section aria-labelledby="saved-title">
+      <h2 id="saved-title">Saved questions</h2>
+      @if (isLoading()) {
+        <p class="status" role="status">Loading questions…</p>
+      } @else if (loadError()) {
+        <div class="status" role="alert">
+          <p class="error">{{ loadError() }}</p>
+          <button type="button" (click)="loadQuestions()">Try again</button>
+        </div>
+      } @else if (questions().length === 0) {
+        <p class="status">No questions saved yet.</p>
+      } @else {
+        <ul class="question-list">
+          @for (question of questions(); track question.id) {
+            <li><a class="question-card" [routerLink]="['/questions', question.id]">{{ question.statement }}</a></li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</main>
