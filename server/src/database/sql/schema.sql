@@ -1,7 +1,8 @@
 DROP TABLE IF EXISTS
 users,
 companies,
-job_postings
+job_postings,
+apply_questions
 CASCADE;
 
 CREATE TABLE
@@ -29,3 +30,12 @@ CREATE TABLE
     salary_range TEXT,
     date_logged TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE
+  IF NOT EXISTS apply_questions (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id) NOT NULL,
+    statement TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    date_answered TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );

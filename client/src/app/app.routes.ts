@@ -4,6 +4,24 @@ import { authGuard } from './guards/auth.guard';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'job-postings' },
   {
+    path: 'questions/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/apply-question-detail/apply-question-detail').then(
+        (module) => module.ApplyQuestionDetail,
+      ),
+    title: 'Application question | Apply Helper',
+  },
+  {
+    path: 'questions',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/apply-questions/apply-questions').then(
+        (module) => module.ApplyQuestions,
+      ),
+    title: 'Application questions | Apply Helper',
+  },
+  {
     path: 'job-postings/new',
     canActivate: [authGuard],
     loadComponent: () =>

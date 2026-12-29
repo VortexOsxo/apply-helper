@@ -1,0 +1,58 @@
+<main class="question-page">
+  <div class="page-shell">
+    <a class="back-link" routerLink="/questions">← All application questions</a>
+    @if (isLoading()) {
+      <p class="status" role="status">Loading question…</p>
+    } @else if (loadError()) {
+      <div class="status" role="alert">
+        <p class="error">{{ loadError() }}</p>
+        <button type="button" (click)="loadQuestion()">Try again</button>
+      </div>
+    } @else if (question(); as question) {
+      <article class="panel">
+        <p class="eyebrow">Application question</p>
+        <h1 class="question-title">{{ question.statement }}</h1>
+        <form (submit)="saveAnswer($event)" novalidate [attr.aria-busy]="isSaving()">
+          <div class="field">
+            <label for="edit-answer">Answer (required)</label>
+            <div class="answer-input">
+              <textarea id="edit-answer" rows="10" [formField]="answerForm.answer" [readOnly]="isSaving() || isDeleting()"
+                [attr.aria-invalid]="answerForm.answer().touched() && answerForm.answer().invalid() ? 'true' : null"
+                [attr.aria-describedby]="answerForm.answer().touched() && answerForm.answer().invalid() ? 'copy-hint edit-answer-error' : 'copy-hint'"></textarea>
+              <button type="button" class="copy-button" (click)="copyAnswer()" [disabled]="isSaving() || isDeleting()"
+                aria-label="Copy saved answer" title="Copy saved answer">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                </svg>
+              </button>
+            </div>
+            <p id="copy-hint" class="hint">Copy uses the last saved answer.</p>
+            @if (answerForm.answer().touched() && answerForm.answer().invalid()) {
+              <p class="error" id="edit-answer-error">Enter an answer.</p>
+            }
+          </div>
+          <div class="actions">
+            <button type="submit" [disabled]="isSaving() || isDeleting()">{{ isSaving() ? 'Saving…' : 'Save answer' }}</button>
+            <button type="button" class="danger" (click)="openDeleteDialog(deleteDialog)" [disabled]="isSaving() || isDeleting()">Delete question</button>
+          </div>
+          @if (actionError()) {
+            <p class="error" role="alert">{{ actionError() }}</p>
+          }
+          <p class="success" role="status">{{ statusMessage() }}</p>
+        </form>
+      </article>
+      <dialog #deleteDialog aria-labelledby="delete-title" aria-describedby="delete-description" (cancel)="cancelDelete($event)">
+        <h2 id="delete-title">Delete question?</h2>
+        <p id="delete-description">This will permanently delete the question and its answer. This cannot be undone.</p>
+        @if (deleteError()) {
+          <p class="error" role="alert">{{ deleteError() }}</p>
+        }
+        <div class="actions">
+          <button type="button" class="secondary" (click)="deleteDialog.close()" [disabled]="isDeleting()" autofocus>Cancel</button>
+          <button type="button" class="danger" (click)="deleteQuestion()" [disabled]="isDeleting()">{{ isDeleting() ? 'Deleting…' : 'Delete question' }}</button>
+        </div>
+      </dialog>
+    }
+  </div>
+</main>

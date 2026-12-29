@@ -11,6 +11,6 @@ dotenv.load_dotenv("config/.env.test")
 def database():
     create_db_pool(os.environ.get("DATABASE_URL"))
     run_sql_file("schema")
-    write_query("TRUNCATE TABLE users RESTART IDENTITY;")
+    write_query("TRUNCATE TABLE apply_questions, users RESTART IDENTITY CASCADE;")
     yield
     close_db_pool()
